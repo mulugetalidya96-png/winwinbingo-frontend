@@ -4,26 +4,52 @@
 
 @layer base {
   :root {
+    /* ✅ Modern Dark Theme with Vibrant Accents */
     --background: 240 10% 4%;
     --foreground: 0 0% 100%;
+
+    /* ✅ Card Background - Slightly lighter for better contrast */
     --card: 235 25% 12%;
     --card-foreground: 0 0% 100%;
     --popover: 235 25% 12%;
     --popover-foreground: 0 0% 100%;
-    --primary: 24 80% 56%;
+
+    /* ✅ Primary: Vibrant Purple Gradient */
+    --primary: 265 85% 55%;
+    --primary-hover: 265 85% 65%;
     --primary-foreground: 0 0% 100%;
+
+    /* ✅ Secondary: Deep Purple */
     --secondary: 235 25% 16%;
     --secondary-foreground: 0 0% 100%;
+
+    /* ✅ Muted: Subtle background */
     --muted: 235 20% 20%;
     --muted-foreground: 220 10% 60%;
-    --accent: 45 90% 58%;
+
+    /* ✅ Accent: Golden Yellow */
+    --accent: 45 95% 60%;
     --accent-foreground: 0 0% 0%;
+
+    /* ✅ Destructive: Soft Red */
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
+
+    /* ✅ Success: Emerald Green */
+    --success: 150 80% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* ✅ Border & Input */
     --border: 235 20% 20%;
     --input: 235 20% 20%;
-    --ring: 24 80% 56%;
+    --ring: 265 85% 55%;
+
+    /* ✅ Radius */
     --radius: 0.75rem;
+
+    /* ✅ Custom Shadows */
+    --shadow-glow: 0 0 30px rgba(124, 58, 237, 0.3);
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
   }
 }
 
@@ -31,35 +57,356 @@
   * {
     @apply border-border;
   }
+
   body {
-    @apply bg-[#0a0a0f] text-white;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    @apply bg-[#0a0a0f] text-white antialiased;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
     -webkit-tap-highlight-color: transparent;
+    background-image:
+      radial-gradient(
+        ellipse at 50% 0%,
+        rgba(124, 58, 237, 0.08) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse at 100% 50%,
+        rgba(124, 58, 237, 0.05) 0%,
+        transparent 50%
+      );
+    min-height: 100vh;
   }
 }
 
+/* ✅ Custom Scrollbar - Enhanced */
 ::-webkit-scrollbar {
-  width: 3px;
+  width: 4px;
+  height: 4px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #2a2d3e;
-  border-radius: 4px;
+  background: linear-gradient(180deg, #7c3aed, #6d28d9);
+  border-radius: 8px;
 }
 
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #8b5cf6, #7c3aed);
+}
+
+/* ✅ Bingo Card Cells - Enhanced with Gradients and Glow */
 .card-cell {
-  @apply flex items-center justify-center text-xs font-bold rounded-[4px] transition-all duration-150;
+  @apply flex items-center justify-center text-xs font-bold rounded-lg transition-all duration-200;
   aspect-ratio: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
 }
 
-.bingo-b { @apply bg-red-500 text-white; }
-.bingo-i { @apply bg-blue-500 text-white; }
-.bingo-n { @apply bg-yellow-500 text-black; }
-.bingo-g { @apply bg-green-500 text-white; }
-.bingo-o { @apply bg-purple-500 text-white; }
+/* ✅ Bingo Column Styles - Modern Gradient Colors */
+.bingo-b {
+  @apply text-white;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+.bingo-b:hover {
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+}
 
-html, body {
+.bingo-i {
+  @apply text-white;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+.bingo-i:hover {
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+}
+
+.bingo-n {
+  @apply text-gray-900;
+  background: linear-gradient(135deg, #facc15, #eab308);
+  box-shadow: 0 2px 8px rgba(250, 204, 21, 0.3);
+}
+.bingo-n:hover {
+  box-shadow: 0 4px 16px rgba(250, 204, 21, 0.4);
+}
+
+.bingo-g {
+  @apply text-white;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+}
+.bingo-g:hover {
+  box-shadow: 0 4px 16px rgba(34, 197, 94, 0.4);
+}
+
+.bingo-o {
+  @apply text-white;
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+  box-shadow: 0 2px 8px rgba(168, 85, 247, 0.3);
+}
+.bingo-o:hover {
+  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.4);
+}
+
+/* ✅ Card Cell States */
+.card-cell.selected {
+  @apply ring-2 ring-offset-2 ring-offset-[#0a0a0f];
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.4);
+}
+
+.card-cell.reserved {
+  @apply opacity-60;
+  filter: grayscale(0.5);
+  position: relative;
+}
+
+.card-cell.reserved::after {
+  content: "🔒";
+  position: absolute;
+  font-size: 0.6rem;
+  top: 2px;
+  right: 2px;
+}
+
+.card-cell.called {
+  opacity: 0.3;
+  filter: grayscale(1);
+  transform: scale(0.95);
+}
+
+.card-cell.winner {
+  animation: pulse-glow 1s ease-in-out infinite;
+  box-shadow: 0 0 40px rgba(250, 204, 21, 0.6);
+}
+
+/* ✅ Winner Animation */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.3);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 60px rgba(250, 204, 21, 0.7);
+    transform: scale(1.08);
+  }
+}
+
+/* ✅ Floating Number Animation */
+@keyframes float-up {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100px) scale(1.5);
+  }
+}
+
+.number-float {
+  animation: float-up 1s ease-out forwards;
+}
+
+/* ✅ Glassmorphism Card Effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: var(--shadow-card);
+}
+
+.glass-card:hover {
+  border-color: rgba(124, 58, 237, 0.2);
+}
+
+/* ✅ Button Animations */
+.btn-primary {
+  @apply px-6 py-3 rounded-xl font-semibold transition-all duration-200;
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  color: white;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(124, 58, 237, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0px);
+}
+
+.btn-secondary {
+  @apply px-6 py-3 rounded-xl font-semibold transition-all duration-200;
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(124, 58, 237, 0.3);
+}
+
+.btn-glow {
+  animation: btn-glow 2s ease-in-out infinite;
+}
+
+@keyframes btn-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(124, 58, 237, 0.6);
+  }
+}
+
+/* ✅ Mobile Optimization */
+@media (max-width: 640px) {
+  .card-cell {
+    @apply text-[10px] rounded-md;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    @apply px-4 py-2 text-sm rounded-lg;
+  }
+
+  .glass-card {
+    backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.02);
+  }
+}
+
+/* ✅ Loading Skeleton Pulse */
+.skeleton-pulse {
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* ✅ Toast Notification Styles */
+.toast-success {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  border: none !important;
+}
+
+.toast-error {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  border: none !important;
+}
+
+.toast-info {
+  background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+  border: none !important;
+}
+
+.toast-warning {
+  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+  border: none !important;
+}
+
+/* ✅ Global Transitions */
+* {
+  transition-property:
+    background-color, border-color, color, fill, stroke, opacity, box-shadow,
+    transform;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+
+/* ✅ Selection Color */
+::selection {
+  background: rgba(124, 58, 237, 0.3);
+  color: white;
+}
+
+/* ✅ Focus Ring */
+*:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
+
+/* ✅ Disable Outline for Mouse Users */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ✅ Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ✅ Prevent Overscroll on Mobile */
+html,
+body {
   overscroll-behavior-y: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ✅ Game Board Container */
+.game-board {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(124, 58, 237, 0.05) 0%,
+    transparent 70%
+  );
+}
+
+/* ✅ Call Number Animation */
+.call-number {
+  display: inline-block;
+  animation: call-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes call-pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ✅ Pool Amount Glow */
+.pool-glow {
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 40px rgba(250, 204, 21, 0.2);
+}
+
+/* ✅ Bingo Win Celebration */
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.confetti {
+  position: fixed;
+  animation: confetti-fall 3s ease-in forwards;
 }

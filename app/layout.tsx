@@ -5,7 +5,7 @@ import { TelegramProvider } from "@/components/providers/telegram-provider";
 import { Toaster } from "sonner"; // ✅ Import Toaster
 
 export const metadata: Metadata = {
-  title: "BabiBingo",
+  title: "WINWINBINGO",
   description: "Multiplayer BINGO on Telegram",
 };
 

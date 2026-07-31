@@ -18,6 +18,12 @@ import {
   WifiOff,
   ToggleLeft,
   ToggleRight,
+  Trophy,
+  Users,
+  Coins,
+  Clock,
+  Sparkles,
+  Gamepad2,
 } from "lucide-react";
 import { useBingoSound } from "@/hooks/use-bingo-sound";
 
@@ -142,20 +148,23 @@ export default function Home() {
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
-          className="w-12 h-12 border-2 border-gray-700 border-t-yellow-400 rounded-full mb-4"
+          className="w-14 h-14 border-3 border-purple-500/20 border-t-purple-500 rounded-full mb-6 shadow-[0_0_40px_rgba(124,58,237,0.1)]"
         />
-        <p className="text-lg font-medium text-gray-400">
-          Connecting to BabiBingo...
+        <p className="text-xl font-bold text-white/80 tracking-wide">
+          WINWINBINGO
         </p>
-        <div className="flex items-center gap-2 mt-2 text-sm text-gray-600">
+        <p className="text-sm text-gray-400 mt-1 font-medium">
+          {!ready ? "Loading Telegram..." : "Connecting to game server..."}
+        </p>
+        <div className="flex items-center gap-2 mt-3 text-xs text-gray-500">
           {!ready ? (
             <>
-              <span className="animate-pulse">⏳</span> Loading Telegram...
+              <span className="animate-pulse">⏳</span> Please wait
             </>
           ) : !isConnected ? (
             <>
-              <WifiOff size={14} className="text-red-400 animate-pulse" />
-              Connecting to game server...
+              <WifiOff size={14} className="text-purple-400 animate-pulse" />
+              Establishing connection...
             </>
           ) : null}
         </div>
@@ -164,31 +173,32 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-[#0a0a0f] pb-24">
-      <div className="flex items-center justify-end px-4 py-1">
-        <div className="flex items-center gap-1 text-[10px] text-gray-500">
+    <main className="min-h-screen bg-[#0a0a0f] pb-24 bg-gradient-to-b from-[#0a0a0f] via-[#0a0a0f] to-[#0f0a1a]">
+      {/* ✅ Connection Status - Minimal */}
+      <div className="flex items-center justify-end px-4 py-1.5">
+        <div className="flex items-center gap-2 text-[10px] bg-white/5 px-3 py-1 rounded-full border border-white/5">
           {isConnected ? (
             <>
-              <Wifi size={10} className="text-green-400" />
-              <span className="text-green-400/70">Connected</span>
+              <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+              <span className="text-green-400/70 font-medium">Connected</span>
             </>
           ) : (
             <>
-              <WifiOff size={10} className="text-red-400 animate-pulse" />
-              <span className="text-red-400/70">Disconnected</span>
+              <div className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />
+              <span className="text-red-400/70 font-medium">Disconnected</span>
             </>
           )}
         </div>
       </div>
 
-      {/* ✅ Beautiful Countdown Overlay */}
+      {/* ✅ Beautiful Countdown Overlay - Enhanced */}
       <AnimatePresence>
         {showCountdown && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-b from-black/95 to-[#0a0a0f] backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-b from-[#0a0a0f]/98 via-[#0a0a0f]/95 to-[#0f0a1a]/98 backdrop-blur-xl"
           >
             <div className="flex flex-col items-center">
               {countdownPhase === "countdown" && countdownNumber > 0 && (
@@ -206,24 +216,33 @@ export default function Home() {
                   className="relative"
                 >
                   {/* ✅ Glowing circle behind number */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <motion.div
-                      initial={{ scale: 0.5, opacity: 0 }}
-                      animate={{ scale: 2, opacity: 0.3 }}
-                      transition={{ duration: 0.5 }}
-                      className="w-48 h-48 rounded-full bg-yellow-400/20 blur-3xl"
-                    />
-                  </div>
+                  <motion.div
+                    initial={{ scale: 0.5, opacity: 0 }}
+                    animate={{ scale: 2.5, opacity: 0.3 }}
+                    transition={{ duration: 0.8 }}
+                    className="absolute inset-0 flex items-center justify-center"
+                  >
+                    <div className="w-56 h-56 rounded-full bg-gradient-to-r from-purple-500/30 via-yellow-400/20 to-purple-500/30 blur-3xl" />
+                  </motion.div>
+
+                  {/* ✅ Pulsing ring */}
+                  <motion.div
+                    animate={{ scale: [1, 1.1, 1] }}
+                    transition={{ duration: 1, repeat: Infinity }}
+                    className="absolute inset-0 flex items-center justify-center"
+                  >
+                    <div className="w-72 h-72 rounded-full border border-purple-500/10" />
+                  </motion.div>
 
                   {/* ✅ Large number with gradient */}
-                  <div className="relative text-[200px] sm:text-[280px] font-black leading-none tracking-tighter">
-                    <span className="bg-gradient-to-r from-yellow-300 via-yellow-400 to-orange-400 bg-clip-text text-transparent">
+                  <div className="relative text-[220px] sm:text-[300px] font-black leading-none tracking-tighter">
+                    <span className="bg-gradient-to-r from-purple-300 via-yellow-300 to-purple-400 bg-clip-text text-transparent drop-shadow-[0_0_60px_rgba(124,58,237,0.2)]">
                       {countdownNumber}
                     </span>
                   </div>
 
                   {/* ✅ Subtle number shadow */}
-                  <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-3/4 h-4 bg-gradient-to-r from-transparent via-yellow-400/20 to-transparent blur-xl" />
+                  <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-3/4 h-6 bg-gradient-to-r from-transparent via-purple-500/20 to-transparent blur-xl" />
                 </motion.div>
               )}
 
@@ -243,15 +262,15 @@ export default function Home() {
                   {/* ✅ Glowing ring */}
                   <div className="relative">
                     <motion.div
-                      animate={{ scale: [1, 1.2, 1] }}
+                      animate={{ scale: [1, 1.15, 1] }}
                       transition={{ repeat: Infinity, duration: 1.5 }}
                       className="absolute inset-0 flex items-center justify-center"
                     >
-                      <div className="w-64 h-64 rounded-full border-4 border-green-400/20 blur-2xl" />
+                      <div className="w-72 h-72 rounded-full border-4 border-green-400/20 blur-2xl" />
                     </motion.div>
 
-                    <div className="text-[150px] sm:text-[200px] font-black leading-none tracking-tighter">
-                      <span className="bg-gradient-to-r from-green-300 via-green-400 to-emerald-400 bg-clip-text text-transparent">
+                    <div className="text-[180px] sm:text-[240px] font-black leading-none tracking-tighter">
+                      <span className="bg-gradient-to-r from-green-300 via-emerald-400 to-green-300 bg-clip-text text-transparent drop-shadow-[0_0_80px_rgba(52,211,153,0.2)]">
                         GO!
                       </span>
                     </div>
@@ -261,7 +280,7 @@ export default function Home() {
                   <motion.div
                     animate={{ opacity: [0.4, 1, 0.4] }}
                     transition={{ repeat: Infinity, duration: 1.5 }}
-                    className="mt-6 text-sm text-gray-400 font-medium tracking-widest uppercase"
+                    className="mt-6 text-sm text-gray-400 font-medium tracking-[0.2em] uppercase"
                   >
                     ⏳ Game Starting...
                   </motion.div>
@@ -274,14 +293,14 @@ export default function Home() {
                   initial={{ width: "100%" }}
                   animate={{ width: "0%" }}
                   transition={{ duration: 1.8, ease: "linear" }}
-                  className="mt-12 h-1.5 bg-gradient-to-r from-yellow-400 via-orange-400 to-green-400 rounded-full max-w-[300px] w-full shadow-[0_0_20px_rgba(250,204,21,0.3)]"
+                  className="mt-12 h-1.5 bg-gradient-to-r from-purple-500 via-yellow-400 to-purple-500 rounded-full max-w-[300px] w-full shadow-[0_0_30px_rgba(124,58,237,0.3)]"
                 />
               )}
 
               {/* ✅ Particle effects (small dots) */}
               {countdownPhase === "countdown" && (
                 <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                  {[...Array(20)].map((_, i) => (
+                  {[...Array(30)].map((_, i) => (
                     <motion.div
                       key={i}
                       initial={{
@@ -293,15 +312,15 @@ export default function Home() {
                       animate={{
                         x: Math.random() * window.innerWidth,
                         y: Math.random() * window.innerHeight,
-                        scale: [0, 1, 0],
-                        opacity: [0, 0.5, 0],
+                        scale: [0, 1.5, 0],
+                        opacity: [0, 0.4, 0],
                       }}
                       transition={{
-                        duration: 2 + Math.random() * 2,
+                        duration: 2 + Math.random() * 3,
                         repeat: Infinity,
-                        delay: Math.random() * 2,
+                        delay: Math.random() * 3,
                       }}
-                      className="absolute w-1 h-1 rounded-full bg-yellow-400/30"
+                      className="absolute w-1.5 h-1.5 rounded-full bg-gradient-to-r from-purple-400 to-yellow-400"
                     />
                   ))}
                 </div>
@@ -311,12 +330,15 @@ export default function Home() {
         )}
       </AnimatePresence>
 
-      {/* Top bar - ONLY in LOBBY */}
+      {/* ✅ Top bar - Enhanced with Glow */}
       {isLobby && (
-        <div className="flex items-center justify-between px-4 py-3 sticky top-0 bg-[#0a0a0f]/90 backdrop-blur-sm z-10 border-b border-white/5">
+        <div className="flex items-center justify-between px-4 py-3 sticky top-0 bg-[#0a0a0f]/95 backdrop-blur-xl z-10 border-b border-white/5 shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-lg shadow-orange-500/20">
-              <span className="text-white text-lg font-black">🎯</span>
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center shadow-lg shadow-purple-500/30 relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent" />
+              <span className="text-white text-xl font-black relative z-10">
+                🎯
+              </span>
             </div>
 
             <div>
@@ -325,26 +347,30 @@ export default function Home() {
                   backgroundPosition: ["0%", "100%", "0%"],
                 }}
                 transition={{
-                  duration: 4,
+                  duration: 5,
                   repeat: Infinity,
                   ease: "linear",
                 }}
                 className="
-            font-bold text-xl sm:text-2xl leading-tight
-            bg-gradient-to-r from-orange-400 via-yellow-300 via-pink-400 to-orange-400
-            bg-clip-text text-transparent
-            bg-[length:200%]
-            tracking-wide
-            drop-shadow-[0_0_30px_rgba(251,146,60,0.1)]
-          "
+                  font-bold text-xl sm:text-2xl leading-tight
+                  bg-gradient-to-r from-purple-400 via-yellow-300 via-pink-400 to-purple-400
+                  bg-clip-text text-transparent
+                  bg-[length:200%]
+                  tracking-wide
+                  drop-shadow-[0_0_40px_rgba(124,58,237,0.1)]
+                "
                 style={{ backgroundSize: "200%" }}
               >
-                BabiBingo
+                WINWINBINGO
               </motion.span>
-              <div className="flex items-center gap-1 mt-0.5">
+              <div className="flex items-center gap-2 mt-0.5">
                 <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-                <span className="text-[10px] text-gray-400 font-medium">
-                  Lobby
+                <span className="text-[10px] text-gray-500 font-medium tracking-wider">
+                  LOBBY
+                </span>
+                <span className="text-[10px] text-gray-600">•</span>
+                <span className="text-[10px] text-gray-500">
+                  {players || 0} players
                 </span>
               </div>
             </div>
@@ -352,9 +378,13 @@ export default function Home() {
 
           <button
             onClick={handleSoundToggle}
-            className="text-gray-400 hover:text-white transition-colors p-2"
+            className="text-gray-400 hover:text-white transition-all duration-300 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/10"
           >
-            {isSoundOn ? <Volume2 size={20} /> : <VolumeX size={20} />}
+            {isSoundOn ? (
+              <Volume2 size={18} className="text-purple-400" />
+            ) : (
+              <VolumeX size={18} className="text-gray-500" />
+            )}
           </button>
         </div>
       )}
@@ -365,10 +395,10 @@ export default function Home() {
         {isLobby && (
           <motion.div
             key="lobby"
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 30 }}
-            transition={{ duration: 0.3 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.4 }}
             className="h-[calc(100vh-180px)] flex flex-col"
           >
             <div className="h-[55%] overflow-hidden">
@@ -378,18 +408,27 @@ export default function Home() {
             <div className="h-[45%] overflow-y-auto px-3 pb-4">
               {myCards.length > 0 ? (
                 <>
-                  <div className="text-center text-xs text-gray-400 font-medium mb-2">
-                    Your cards ({myCards.length}/{4})
+                  <div className="flex items-center justify-between mb-2 px-1">
+                    <span className="text-xs text-gray-400 font-medium">
+                      Your Cards ({myCards.length}/{4})
+                    </span>
+                    <span className="text-xs text-purple-400 font-medium bg-purple-500/10 px-2 py-0.5 rounded-full">
+                      Active
+                    </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 gap-2.5">
                     {myCards.map((card) => (
                       <BingoCard key={card.id} card={card} size="xs" />
                     ))}
                   </div>
                 </>
               ) : (
-                <div className="h-full flex items-center justify-center text-gray-600 text-sm">
-                  Reserve a card to start playing
+                <div className="h-full flex flex-col items-center justify-center text-gray-500 gap-2">
+                  <Gamepad2 size={32} className="text-gray-600" />
+                  <p className="text-sm font-medium">No cards reserved</p>
+                  <p className="text-xs text-gray-600">
+                    Tap a card above to play
+                  </p>
                 </div>
               )}
             </div>
@@ -399,42 +438,44 @@ export default function Home() {
         {isGameActive && (
           <motion.div
             key="game"
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -30 }}
-            transition={{ duration: 0.3 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.4 }}
           >
-            <div className="flex items-center gap-2 px-2 py-2 bg-[#151725]/50 mx-2 mt-2 rounded-xl">
+            {/* ✅ Game Stats Bar - Enhanced */}
+            <div className="flex items-center gap-2 px-3 py-2.5 bg-gradient-to-r from-[#151725]/80 to-[#1a1535]/80 mx-3 mt-3 rounded-2xl border border-white/5 backdrop-blur-sm shadow-lg">
               <div className="flex-1 grid grid-cols-4 gap-1">
                 <div className="text-center">
-                  <div className="text-[10px] text-gray-500 font-medium">
-                    WINNER
+                  <div className="text-[9px] text-gray-500 font-medium uppercase tracking-wider">
+                    Prize
                   </div>
-                  <div className="text-sm font-bold text-green-400">
+                  <div className="text-sm font-bold text-yellow-400 drop-shadow-[0_0_20px_rgba(250,204,21,0.1)]">
                     {pool > 0 ? `${pool.toFixed(0)} ETB` : "—"}
                   </div>
                 </div>
-                <div className="text-center">
-                  <div className="text-[10px] text-gray-500 font-medium">
-                    PLAYERS
+                <div className="text-center border-l border-white/5">
+                  <div className="text-[9px] text-gray-500 font-medium uppercase tracking-wider">
+                    Players
                   </div>
-                  <div className="text-sm font-bold text-white">
+                  <div className="text-sm font-bold text-white flex items-center justify-center gap-1">
+                    <Users size={12} className="text-gray-400" />
                     {boardCount || 0}
                   </div>
                 </div>
-                <div className="text-center">
-                  <div className="text-[10px] text-gray-500 font-medium">
-                    STAKE
+                <div className="text-center border-l border-white/5">
+                  <div className="text-[9px] text-gray-500 font-medium uppercase tracking-wider">
+                    Stake
                   </div>
                   <div className="text-sm font-bold text-white">
                     {stake} ETB
                   </div>
                 </div>
-                <div className="text-center">
-                  <div className="text-[10px] text-gray-500 font-medium">
-                    CALL
+                <div className="text-center border-l border-white/5">
+                  <div className="text-[9px] text-gray-500 font-medium uppercase tracking-wider">
+                    Called
                   </div>
-                  <div className="text-sm font-bold text-yellow-400">
+                  <div className="text-sm font-bold text-purple-400">
                     {called ? `${called.length}/75` : "0/75"}
                   </div>
                 </div>
@@ -442,10 +483,14 @@ export default function Home() {
 
               <button
                 onClick={handleSoundToggle}
-                className="flex-shrink-0 text-gray-400 hover:text-white transition-colors p-1.5 bg-[#1a1d2e] rounded-lg border border-white/5"
+                className="flex-shrink-0 text-gray-400 hover:text-white transition-all duration-300 p-2 bg-white/5 hover:bg-white/10 rounded-xl border border-white/5 hover:border-white/10"
                 title={isSoundOn ? "Mute" : "Unmute"}
               >
-                {isSoundOn ? <Volume2 size={18} /> : <VolumeX size={18} />}
+                {isSoundOn ? (
+                  <Volume2 size={16} className="text-purple-400" />
+                ) : (
+                  <VolumeX size={16} className="text-gray-500" />
+                )}
               </button>
             </div>
 
@@ -460,27 +505,32 @@ export default function Home() {
                 {myCards.length > 0 && (
                   <div className="space-y-2">
                     <div className="flex items-center justify-between px-1">
-                      <div className="flex items-center gap-2">
-                        <button
-                          onClick={toggleAutoMark}
-                          className="flex items-center gap-1.5 text-[10px] font-medium transition-colors duration-200 text-gray-400 hover:text-white"
+                      <button
+                        onClick={toggleAutoMark}
+                        className="flex items-center gap-1.5 text-[10px] font-medium transition-all duration-300 text-gray-400 hover:text-white group"
+                      >
+                        {autoMarkEnabled ? (
+                          <ToggleRight
+                            size={18}
+                            className="text-green-400 group-hover:scale-110 transition-transform"
+                          />
+                        ) : (
+                          <ToggleLeft
+                            size={18}
+                            className="text-gray-500 group-hover:scale-110 transition-transform"
+                          />
+                        )}
+                        <span
+                          className={
+                            autoMarkEnabled ? "text-green-400" : "text-gray-500"
+                          }
                         >
-                          {autoMarkEnabled ? (
-                            <ToggleRight size={18} className="text-green-400" />
-                          ) : (
-                            <ToggleLeft size={18} className="text-gray-500" />
-                          )}
-                          <span
-                            className={
-                              autoMarkEnabled
-                                ? "text-green-400"
-                                : "text-gray-500"
-                            }
-                          >
-                            Auto Mark
-                          </span>
-                        </button>
-                      </div>
+                          Auto Mark
+                        </span>
+                      </button>
+                      <span className="text-[9px] text-gray-600">
+                        {myCards.length} card{myCards.length > 1 ? "s" : ""}
+                      </span>
                     </div>
 
                     {myCards.map((card) => (
@@ -495,17 +545,25 @@ export default function Home() {
 
                     <button
                       onClick={handleClaimBingo}
-                      className="w-full bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-purple-400 active:scale-[0.97] text-white font-black py-2.5 rounded-lg text-sm tracking-wider transition-all shadow-lg shadow-purple-900/40 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full bg-gradient-to-r from-purple-600 via-purple-500 to-purple-600 hover:from-purple-500 hover:via-purple-400 hover:to-purple-500 active:scale-[0.97] text-white font-black py-3 rounded-xl text-sm tracking-wider transition-all duration-300 shadow-lg shadow-purple-500/30 hover:shadow-purple-500/50 disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden group"
                       disabled={myCards.length === 0}
                     >
-                      BINGO!
+                      <span className="relative z-10 flex items-center justify-center gap-2">
+                        <Trophy size={16} />
+                        BINGO!
+                      </span>
+                      {myCards.length > 0 && (
+                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                      )}
                     </button>
                   </div>
                 )}
 
                 {myCards.length === 0 && (
-                  <div className="flex items-center justify-center h-full text-gray-600">
-                    Waiting for card...
+                  <div className="flex flex-col items-center justify-center h-full text-gray-600 gap-2">
+                    <Coins size={24} className="text-gray-700" />
+                    <p className="text-sm font-medium">No cards in game</p>
+                    <p className="text-xs text-gray-700">Wait for next round</p>
                   </div>
                 )}
               </div>
@@ -518,20 +576,28 @@ export default function Home() {
             key="waiting"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="flex flex-col items-center justify-center py-24 text-gray-600"
+            className="flex flex-col items-center justify-center py-32 text-gray-600"
           >
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
-              className="w-12 h-12 border-2 border-gray-700 border-t-gray-400 rounded-full mb-4"
+              className="w-14 h-14 border-2 border-purple-500/20 border-t-purple-500 rounded-full mb-5 shadow-[0_0_40px_rgba(124,58,237,0.1)]"
             />
-            <p className="text-lg font-medium tracking-wide">
-              WAIT FOR NEXT GAME
+            <p className="text-lg font-bold text-white/60 tracking-wider">
+              NEXT GAME
+            </p>
+            <p className="text-sm text-gray-500 mt-1 font-medium">
+              Get ready to play!
             </p>
             {nextGameTimer > 0 && (
-              <p className="text-sm text-gray-500 mt-2">
-                Starting in {nextGameTimer}s
-              </p>
+              <motion.div
+                key={nextGameTimer}
+                initial={{ scale: 0.5, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                className="mt-3 text-3xl font-black text-transparent bg-gradient-to-r from-purple-400 to-yellow-400 bg-clip-text"
+              >
+                {nextGameTimer}s
+              </motion.div>
             )}
           </motion.div>
         )}

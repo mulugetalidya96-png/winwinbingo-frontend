@@ -5,12 +5,22 @@ import { useGameStore } from "@/hooks/use-game-store";
 
 const LETTERS = ["B", "I", "N", "G", "O"] as const;
 
+// ✅ Enhanced colors with gradients
 const LETTER_COLORS: Record<string, string> = {
-  B: "bg-red-500",
-  I: "bg-blue-500",
-  N: "bg-yellow-500 text-black",
-  G: "bg-green-500",
-  O: "bg-purple-500",
+  B: "bg-gradient-to-br from-red-500 to-red-600",
+  I: "bg-gradient-to-br from-blue-500 to-blue-600",
+  N: "bg-gradient-to-br from-yellow-400 to-yellow-500 text-black",
+  G: "bg-gradient-to-br from-green-500 to-green-600",
+  O: "bg-gradient-to-br from-purple-500 to-purple-600",
+};
+
+// ✅ Glow colors for active state
+const LETTER_GLOWS: Record<string, string> = {
+  B: "shadow-red-500/30",
+  I: "shadow-blue-500/30",
+  N: "shadow-yellow-400/30",
+  G: "shadow-green-500/30",
+  O: "shadow-purple-500/30",
 };
 
 function getLetter(num: number) {
@@ -32,14 +42,19 @@ export function BingoBoard() {
     <div className="w-full">
       <div
         className="
-          bg-gradient-to-br from-[#13141f] to-[#1a1b2e]
+          bg-gradient-to-br from-[#0f0f1a] to-[#151725]
           rounded-2xl
           p-2 sm:p-3
           border
           border-white/5
-          shadow-[0_0_30px_rgba(0,0,0,0.3)]
+          shadow-[0_0_40px_rgba(0,0,0,0.4)]
+          relative
+          overflow-hidden
         "
       >
+        {/* ✅ Subtle background glow */}
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 via-transparent to-transparent pointer-events-none" />
+
         {/* Letters */}
         <div
           className="
@@ -52,7 +67,8 @@ export function BingoBoard() {
           {LETTERS.map((letter) => (
             <motion.div
               key={letter}
-              whileHover={{ scale: 1.05 }}
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.95 }}
               className={`
                 ${LETTER_COLORS[letter]}
                 w-7 h-7 sm:w-8 sm:h-8
@@ -66,6 +82,9 @@ export function BingoBoard() {
                 shadow-lg
                 shadow-black/30
                 border border-white/10
+                transition-all
+                duration-300
+                hover:shadow-xl
               `}
             >
               {letter}
@@ -90,9 +109,17 @@ export function BingoBoard() {
               return (
                 <motion.div
                   key={num}
-                  animate={active ? { scale: [1, 1.15, 1] } : {}}
+                  initial={active ? { scale: 0.8, opacity: 0 } : {}}
+                  animate={
+                    active
+                      ? {
+                          scale: [0.8, 1.15, 1],
+                          opacity: [0, 1, 1],
+                        }
+                      : {}
+                  }
                   transition={{
-                    duration: 0.3,
+                    duration: 0.4,
                     ease: "easeOut",
                   }}
                   className={`
@@ -104,43 +131,84 @@ export function BingoBoard() {
                     text-[13px] sm:text-[16px] md:text-[18px]
                     font-bold
                     transition-all
-                    duration-200
-
-                    ${
-                      active
-                        ? `
-                          ${LETTER_COLORS[letter]}
-                          text-white
-                          shadow-lg
-                          shadow-black/40
-                          scale-105
-                          border border-white/20
-                        `
-                        : `
-                          bg-[#1a1b26]
-                          text-gray-500
-                          hover:bg-[#22233a]
-                          hover:text-gray-300
-                          hover:scale-105
-                          cursor-default
-                        `
-                    }
+                    duration-300
+                    relative
+                    ${active ? "scale-105" : ""}
                   `}
                 >
-                  {num}
+                  {active ? (
+                    <div
+                      className={`
+                        absolute inset-0 rounded-[4px] sm:rounded-[6px]
+                        ${LETTER_COLORS[letter]}
+                        shadow-lg ${LETTER_GLOWS[letter]}
+                        border border-white/20
+                        transition-all
+                        duration-300
+                      `}
+                    />
+                  ) : (
+                    <div
+                      className={`
+                        absolute inset-0 rounded-[4px] sm:rounded-[6px]
+                        bg-[#1a1b2e]
+                        border border-white/5
+                        transition-all
+                        duration-300
+                        group-hover:bg-[#22233a]
+                      `}
+                    />
+                  )}
+
+                  <span
+                    className={`
+                      relative z-10
+                      transition-all duration-300
+                      ${
+                        active
+                          ? `text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]`
+                          : `text-gray-500 group-hover:text-gray-300`
+                      }
+                    `}
+                  >
+                    {num}
+                  </span>
+
+                  {/* ✅ Small indicator dot for called numbers */}
+                  {active && (
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-yellow-400 shadow-lg shadow-yellow-400/50 z-20"
+                    />
+                  )}
                 </motion.div>
               );
             }),
           )}
         </div>
 
-        {/* ✅ Called count */}
-        <div className="mt-2 sm:mt-3 text-center">
-          <span className="text-[10px] sm:text-xs text-gray-500">
-            Called:{" "}
-            <span className="text-yellow-400 font-bold">{called.length}</span>
-            {" / 75"}
-          </span>
+        {/* ✅ Called count with progress bar */}
+        <div className="mt-2 sm:mt-3 space-y-1.5">
+          <div className="flex items-center justify-between px-0.5">
+            <span className="text-[10px] sm:text-xs text-gray-500 font-medium">
+              Called Numbers
+            </span>
+            <span className="text-[10px] sm:text-xs font-bold">
+              <span className="text-yellow-400">{called.length}</span>
+              <span className="text-gray-500"> / 75</span>
+            </span>
+          </div>
+
+          {/* ✅ Progress bar */}
+          <div className="w-full h-1 bg-[#1a1b2e] rounded-full overflow-hidden">
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: `${(called.length / 75) * 100}%` }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="h-full bg-gradient-to-r from-purple-500 via-yellow-400 to-purple-500 rounded-full shadow-[0_0_20px_rgba(124,58,237,0.3)]"
+            />
+          </div>
         </div>
       </div>
     </div>
