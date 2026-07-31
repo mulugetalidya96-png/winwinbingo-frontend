@@ -334,13 +334,6 @@ export default function Home() {
       {isLobby && (
         <div className="flex items-center justify-between px-4 py-3 sticky top-0 bg-[#0a0a0f]/95 backdrop-blur-xl z-10 border-b border-white/5 shadow-[0_4px_30px_rgba(0,0,0,0.3)]">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center shadow-lg shadow-purple-500/30 relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent" />
-              <span className="text-white text-xl font-black relative z-10">
-                🎯
-              </span>
-            </div>
-
             <div>
               <motion.span
                 animate={{
@@ -369,9 +362,6 @@ export default function Home() {
                   LOBBY
                 </span>
                 <span className="text-[10px] text-gray-600">•</span>
-                <span className="text-[10px] text-gray-500">
-                  {players || 0} players
-                </span>
               </div>
             </div>
           </div>
